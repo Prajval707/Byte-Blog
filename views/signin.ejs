@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Sign In | Blogify</title>
+
+    <style>
+        .signin-wrapper {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .signin-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 2rem;
+            border-radius: 14px;
+            border: none;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .signin-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 500;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 0.65rem 0.9rem;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        }
+
+        .signin-btn {
+            width: 100%;
+            padding: 0.65rem;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .signin-footer {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .signin-footer a {
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include('./partials/nav') %>
+
+    <div class="signin-wrapper">
+        <div class="card signin-card">
+            <h2 class="signin-title">Welcome back !!</h2>
+
+            <form action="/user/signin" method="POST">
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email address</label>
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        placeholder="user@example.com"
+                        required
+                    />
+                </div>
+
+                <!-- Password -->
+                <div class="mb-4">
+                    <label for="password" class="form-label">Password</label>
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="password"
+                        name="password"
+                        placeholder="••••••••"
+                        required
+                    />
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-primary signin-btn">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="signin-footer">
+                Don’t have an account?
+                <a href="/user/Signup">Create one</a>
+            </div>
+        </div>
+    </div>
+
+    <%- include('./partials/script') %>
+</body>
+</html>

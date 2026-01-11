@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Add Blog | Blogify</title>
+
+    <style>
+        .add-blog-wrapper {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 2rem;
+        }
+
+        .add-blog-card {
+            width: 100%;
+            max-width: 750px;
+            padding: 2rem;
+            border-radius: 16px;
+            border: none;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .add-blog-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 0.65rem 0.9rem;
+        }
+
+        textarea.form-control {
+            min-height: 220px;
+            resize: vertical;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        }
+
+        .submit-btn {
+            padding: 0.65rem 1.5rem;
+            font-weight: 600;
+            border-radius: 10px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include('./partials/nav') %>
+
+    <div class="add-blog-wrapper">
+        <div class="card add-blog-card">
+            <h2 class="add-blog-title">Write a new blog ✍️</h2>
+
+            <form action="/blog" method="post" enctype="multipart/form-data">
+
+                <!-- Cover Image -->
+                <div class="mb-4">
+                    <label for="coverImage" class="form-label">Cover Image</label>
+                    <input
+                        type="file"
+                        class="form-control"
+                        name="coverImage"
+                        id="coverImage"
+                    >
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <label for="title" class="form-label">Title</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="title"
+                        id="title"
+                        placeholder="Enter blog title"
+                    >
+                </div>
+
+                <!-- Body -->
+                <div class="mb-4">
+                    <label for="body" class="form-label">Content</label>
+                    <textarea
+                        class="form-control"
+                        id="body"
+                        name="body"
+                        placeholder="Start writing your blog here..."
+                    ></textarea>
+                </div>
+
+                <!-- Submit -->
+                <button class="btn btn-primary submit-btn" type="submit">
+                    Publish Blog 🚀
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <%- include('./partials/script') %>
+</body>
+</html>

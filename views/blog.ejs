@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title><%= blog.title %> | Blogify</title>
+
+    <style>
+        .blog-wrapper {
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .blog-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+
+        .blog-meta {
+            color: #6c757d;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-cover {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+        }
+
+        .blog-body {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+            white-space: pre-wrap;
+        }
+
+        /* Author */
+        .author-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-name {
+            font-weight: 600;
+        }
+
+        /* Comments */
+        .comments-section {
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .comment-form input {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .comment-card {
+            display: flex;
+            gap: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .comment-content {
+            background: #f8f9fa;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            width: 100%;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include('./partials/nav') %>
+
+    <% 
+        const publishDate = new Date(blog.createdAt).toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    %>
+
+    <!-- Blog Content -->
+    <div class="blog-wrapper">
+        <h1 class="blog-title"><%= blog.title %></h1>
+
+        <div class="blog-meta">
+            Published on <%= publishDate %>
+        </div>
+
+        <img
+            src="<%= blog.coverImageURL %>"
+            class="blog-cover"
+            alt="Blog cover"
+        />
+
+        <div class="blog-body">
+            <%= blog.body %>
+        </div>
+
+        <!-- Author -->
+        <div class="author-box">
+            <img
+                src="<%= blog.createdBy.profileImageURL %>"
+                class="author-avatar"
+                alt="Author"
+            />
+            <div class="author-name">
+                <%= blog.createdBy.fullName %>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comments -->
+    <div class="comments-section">
+        <h3>Comments (<%= comments.length %>)</h3>
+
+        <% if (locals.user) { %>
+            <form
+                action="/blog/comment/<%= blog._id %>"
+                method="POST"
+                class="comment-form mt-3"
+            >
+                <input
+                    type="text"
+                    name="content"
+                    placeholder="Write a comment..."
+                    required
+                />
+                <button type="submit" class="btn btn-primary mt-2">
+                    Add Comment
+                </button>
+            </form>
+        <% } %>
+
+        <% comments.forEach(comment => { %>
+            <div class="comment-card">
+                <img
+                    src="<%= comment.createdBy.profileImageURL %>"
+                    class="author-avatar"
+                    alt="User"
+                />
+                <div class="comment-content">
+                    <div class="comment-author">
+                        <%= comment.createdBy.fullName %>
+                    </div>
+                    <div>
+                        <%= comment.content %>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+
+    <%- include('./partials/script') %>
+</body>
+</html>
